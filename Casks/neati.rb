@@ -14,18 +14,22 @@ cask "neati" do
   app "neati.app"
   binary "#{appdir}/neati.app/Contents/MacOS/Neati", target: "neati"
 
-  uninstall launchctl: "com.neati.desktop.login",
-            quit:      "com.neati.desktop"
+  # `uninstall` also runs on every upgrade. Removing the login agent there
+  # silently turned "Open at login" off after each `brew upgrade`, so only
+  # quit the app here; `--zap` removes the agent with the rest of neati's data.
+  uninstall quit: "com.neati.desktop"
 
-  zap trash: [
-    "~/Library/Application Support/com.neati.desktop",
-    "~/Library/Caches/com.neati.desktop",
-    "~/Library/LaunchAgents/com.neati.desktop.login.plist",
-    "~/Library/Logs/com.neati.desktop",
-    "~/Library/Preferences/com.neati.desktop.plist",
-    "~/Library/Saved Application State/com.neati.desktop.savedState",
-    "~/Library/WebKit/com.neati.desktop",
-  ]
+  zap launchctl: "com.neati.desktop.login",
+      trash:     [
+        "~/Library/Application Support/com.neati.desktop",
+        "~/Library/Caches/com.neati.desktop",
+        "~/Library/LaunchAgents/com.neati.desktop.login.plist",
+        "~/Library/Logs/com.neati.desktop",
+        "~/Library/Logs/Neati",
+        "~/Library/Preferences/com.neati.desktop.plist",
+        "~/Library/Saved Application State/com.neati.desktop.savedState",
+        "~/Library/WebKit/com.neati.desktop",
+      ]
 
   caveats <<~EOS
     neati is a public beta and is not notarized with an Apple Developer ID.
@@ -37,6 +41,10 @@ cask "neati" do
     Open the app once before running the `neati` command, so macOS has
     already approved it. The command is the app itself (`neati help`).
     To let Claude Code or Codex use it safely: `neati skill install`.
+
+    "Open at login" survives upgrades. After `brew uninstall --cask neati`
+    without `--zap`, turn it off in neati first or remove
+    ~/Library/LaunchAgents/com.neati.desktop.login.plist.
 
     Verify the download first if you prefer:
       gh attestation verify "$(brew --cache)"/downloads/*neati-macos-arm64.dmg --repo jaeyoung0509/neati
