@@ -1,6 +1,6 @@
 cask "neati" do
-  version "0.3.170"
-  sha256 "3017a15df06ce9f5ad3a6c4152cd9186bcc47f63d9cc8c1f4c4cfbb1290b370c"
+  version "0.3.171"
+  sha256 "68804011dc5e00f746f1bcd47801c8ac31ff7309e0b43670b2fa6ccb3aa0eb99"
 
   url "https://github.com/jaeyoung0509/neati/releases/download/v#{version}/neati-macos-arm64.dmg"
   name "neati"
