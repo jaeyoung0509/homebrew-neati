@@ -1,6 +1,6 @@
 cask "neati" do
-  version "0.3.168"
-  sha256 "eb1fd5742661b07a4d5a08f1454215db5770c466c62233635d1295c3888f1aed"
+  version "0.3.169"
+  sha256 "13b7ef779b8ef09c44a64b75d601453b36334ecfbafbf4d8939a874c50338bfc"
 
   url "https://github.com/jaeyoung0509/neati/releases/download/v#{version}/neati-macos-arm64.dmg"
   name "neati"
@@ -50,4 +50,5 @@ cask "neati" do
       gh attestation verify "$(brew --cache)"/downloads/*neati-macos-arm64.dmg --repo jaeyoung0509/neati
   EOS
 end
+
 
